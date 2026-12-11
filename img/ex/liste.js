@@ -1,4 +1,4 @@
-// Images des exercices en ligne (Boréal Athlétique). Généré par Claude ; une ligne par code, valeur = version de l'image.
+// Images des exercices en ligne (Boreal Athletique). Une ligne par code ; valeur = version de l'image.
 window.IMG_EX = {
 "CO-CI-03": "20261210",
 "FO-AC-01": "20261210",
