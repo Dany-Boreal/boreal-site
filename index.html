@@ -34,6 +34,7 @@ a{color:#B83A12}a:hover{color:#8F2C0C}
         <a href="#equipe" style="color: #0E1B16; text-decoration: none">L'équipe</a>
         <a href="#fonctionnement" style="color: #0E1B16; text-decoration: none">Comment ça marche</a>
         <a href="#offres" style="color: #0E1B16; text-decoration: none">Offres</a>
+        <a href="#contact" style="color: #0E1B16; text-decoration: none">Contact</a>
         <a href="#inscription" style="background: #B83A12; color: #FFFFFF; text-decoration: none; padding: 12px 20px; border-radius: 6px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">S'inscrire</a>
       </nav>
     </div>
@@ -231,10 +232,51 @@ a{color:#B83A12}a:hover{color:#8F2C0C}
     </div>
   </section>
 
+  <section id="contact" aria-labelledby="t-contact" style="background: #EEF3F1; color: #0E1B16">
+    <div style="max-width: 680px; margin: 0 auto; padding: 72px 24px 80px">
+      <h2 id="t-contact" style="margin: 0 0 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 48px; text-transform: uppercase; line-height: 1.05; color: #16302A; text-align: center">Nous contacter</h2>
+      <p style="margin: 0 auto 32px; max-width: 560px; color: #4A5A53; text-align: center">Une question avant de t'inscrire, ou pour ton équipe ? Écris-moi : je te réponds par courriel.</p>
+      <form id="f-contact" novalidate style="position: relative">
+        <label for="c-nom" style="display: block; margin: 0 0 18px; font-weight: 700; text-align: left">Nom <span aria-hidden="true" style="color: #B83A12">*</span>
+          <input id="c-nom" name="nom" type="text" autocomplete="name" required maxlength="80" style="margin-top: 6px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #B9CCC4; border-radius: 6px; font: inherit; font-size: 17px; background: #FFFFFF; color: #0E1B16"></label>
+        <label for="c-courriel" style="display: block; margin: 0 0 18px; font-weight: 700; text-align: left">Courriel <span aria-hidden="true" style="color: #B83A12">*</span>
+          <input id="c-courriel" name="courriel" type="email" autocomplete="email" required maxlength="120" style="margin-top: 6px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #B9CCC4; border-radius: 6px; font: inherit; font-size: 17px; background: #FFFFFF; color: #0E1B16"></label>
+        <label for="c-tel" style="display: block; margin: 0 0 18px; font-weight: 700; text-align: left">Téléphone <span style="font-weight: 400; color: #4A5A53">(facultatif)</span>
+          <input id="c-tel" name="tel" type="tel" autocomplete="tel" maxlength="20" placeholder="418 555-1234" style="margin-top: 6px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #B9CCC4; border-radius: 6px; font: inherit; font-size: 17px; background: #FFFFFF; color: #0E1B16"></label>
+        <label for="c-message" style="display: block; margin: 0 0 18px; font-weight: 700; text-align: left">Message <span aria-hidden="true" style="color: #B83A12">*</span>
+          <textarea id="c-message" name="message" rows="6" required maxlength="3000" style="margin-top: 6px; resize: vertical; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #B9CCC4; border-radius: 6px; font: inherit; font-size: 17px; background: #FFFFFF; color: #0E1B16"></textarea></label>
+        <div aria-hidden="true" style="position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden"><label for="c-site">Site web</label><input id="c-site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+        <p style="margin: 0 0 20px; font-size: 14px; color: #4A5A53">Tes coordonnées servent seulement à te répondre. Voir la <a href="/confidentialite/" style="color: #B83A12">politique de confidentialité</a>.</p>
+        <button id="c-envoyer" type="submit" style="background: #D9481C; color: #0E1B16; font-weight: 700; border: 0; padding: 16px 28px; border-radius: 6px; font-size: 18px; min-height: 48px; cursor: pointer">Envoyer</button>
+        <p id="c-etat" role="status" aria-live="polite" style="margin: 18px 0 0; font-weight: 600"></p>
+      </form>
+      <script>
+      (function () {
+        var X = 'https://script.google.com/macros/s/AKfycbxqFwuquTHuF-vA1rVfpj7n2TAyDYRySh5upsC0gPa9WDclZoYRKHRYz86hWcxAoQSY/exec', f = document.getElementById('f-contact'), b = document.getElementById('c-envoyer'), et = document.getElementById('c-etat'), t0 = Date.now();
+        var dire = function (t, bon) { et.textContent = t; et.style.color = bon ? '#0E8A5F' : '#C42A1E'; };
+        f.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var v = function (n) { return String(f.elements[n].value || '').trim(); }, m = [];
+          if (v('nom').length < 2) m.push('ton nom');
+          if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v('courriel'))) m.push('un courriel valide');
+          if (v('message').length < 5) m.push('ton message');
+          if (m.length) { dire('Il manque : ' + m.join(', ') + '.', false); return; }
+          b.disabled = true; b.textContent = 'Envoi…'; dire('', true);
+          fetch(X, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ fn: 'appContact', args: [{ nom: v('nom'), courriel: v('courriel'), tel: v('tel'), message: v('message'), site: v('site'), t: Date.now() - t0 }] }) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) { if (j && j.ok) { f.reset(); dire(j.val, true); b.textContent = 'Envoyé'; } else { dire(j && j.err || 'Pas envoyé. Réessaie.', false); b.disabled = false; b.textContent = 'Envoyer'; } })
+            .catch(function () { dire('Pas envoyé (connexion). Réessaie, ou écris à dany@borealathletique.com.', false); b.disabled = false; b.textContent = 'Envoyer'; });
+        });
+      })();
+      </script>
+    </div>
+  </section>
+
   <footer style="background: #0E1B16; color: #B9CCC4">
     <div style="max-width: 1160px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 15px">
       <span>Boréal Athlétique · Préparation physique · Saguenay (Québec)</span>
-      <span><a href="mailto:dany@borealathletique.com" style="color: #D5E6DE">dany@borealathletique.com</a> · <a href="/confidentialite/" style="color: #D5E6DE">Politique de confidentialité</a> · <a href="/conditions/" style="color: #D5E6DE">Conditions de service</a></span>
+      <span><a href="#contact" style="color: #D5E6DE">Nous contacter</a> · <a href="mailto:dany@borealathletique.com" style="color: #D5E6DE">dany@borealathletique.com</a> · <a href="/confidentialite/" style="color: #D5E6DE">Politique de confidentialité</a> · <a href="/conditions/" style="color: #D5E6DE">Conditions de service</a></span>
     </div>
   </footer>
 </div>
