@@ -86,3 +86,4 @@ window.IMG_EX = {
 "MO-HA-02": "20261210",
 "MO-HA-05": "20261210"
 };
+if (typeof window.imgPret === 'function') { try { window.imgPret(); } catch (e) {} }
